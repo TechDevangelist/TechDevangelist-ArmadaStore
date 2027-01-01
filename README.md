@@ -54,7 +54,7 @@ mkdir -p ~/.local/share/armada/emulation
 cp -a armada-emulation/eden ~/.local/share/armada/emulation/eden
 ```
 
-The Eden entry tracks the official Eden nightly Forgejo feed and selects its ARM64/aarch64 Clang PGO AppImage.
+The Eden entry tracks the official Eden nightly Forgejo feed and offers separate ARM64/aarch64 PGO and Standard builds. PGO is recommended.
 
 It also includes:
 
@@ -65,9 +65,11 @@ It also includes:
 - UI settings for internal resolution, docked mode, GPU accuracy, and VSync
 - a minimal stock config used by Armada reset/setup operations
 
+The release patterns accept either Clang or GCC assets and tolerate optional commit/build prefixes. ES-DE uses the Armada-documented `~/Applications/Eden*.AppImage` wildcard so future Eden filenames and either selectable build work without updating the rule. Armada still requires a concrete local `filename`; this is only the canonical installed filename and is independent of the upstream release asset name.
+
 ## Eden configuration references
 
-The custom Eden configuration is derived from these upstream references rather than from EmuDeck's x86 launcher installation flow:
+The custom Eden configuration is derived from these upstream references rather than from EmuDeck's x86 launcher installation flow. ArmadaOS currently has no shipped Eden definition to replace, so this folder uses Armada's documented paths and extension mechanism while adding Eden-specific defaults:
 
 - [Armada customizing custom catalogs and emulators](https://github.com/armada-os/armada/blob/main/decky/CUSTOMIZING.md)
 - [Armada emulator config layers](https://github.com/armada-os/armada/blob/main/decky/armada-emulation/emulators/README.md)

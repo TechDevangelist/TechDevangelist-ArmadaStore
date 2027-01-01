@@ -11,15 +11,26 @@
       "install": {
         "type": "appimage",
         "releases": "https://git.eden-emu.dev/api/v1/repos/eden-ci/nightly/releases?limit=50",
-        "asset": "^Eden-Linux-.+-aarch64-clang-pgo\\.AppImage$",
-        "filename": "Eden-PGO-aarch64.AppImage"
+        "asset": "^Eden-Linux-(?:.+-)?aarch64-(?:clang|gcc)-pgo\\.AppImage$",
+        "filename": "Eden-PGO.AppImage"
+      }
+    },
+    {
+      "id": "eden-standard",
+      "name": "Eden (Standard)",
+      "summary": "Nintendo Switch emulator, standard nightly build",
+      "install": {
+        "type": "appimage",
+        "releases": "https://git.eden-emu.dev/api/v1/repos/eden-ci/nightly/releases?limit=50",
+        "asset": "^Eden-Linux-(?:.+-)?aarch64-(?:clang|gcc)-standard\\.AppImage$",
+        "filename": "Eden-Standard.AppImage"
       }
     }
   ],
   "esde": {
     "emulator": "EDEN",
     "findRules": {
-      "staticpath": ["~/Applications/Eden-PGO-aarch64.AppImage"]
+      "staticpath": ["~/Applications/Eden*.AppImage"]
     },
     "commands": {
       "switch": {
