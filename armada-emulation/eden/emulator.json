@@ -12,7 +12,8 @@
         "type": "appimage",
         "releases": "https://git.eden-emu.dev/api/v1/repos/eden-ci/nightly/releases?limit=50",
         "asset": "^Eden-Linux-(?:.+-)?aarch64-(?:clang|gcc)-pgo\\.AppImage$",
-        "filename": "Eden-PGO.AppImage"
+        "filename": "Eden-PGO.AppImage",
+        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; %command%"
       }
     },
     {
@@ -23,7 +24,8 @@
         "type": "appimage",
         "releases": "https://git.eden-emu.dev/api/v1/repos/eden-ci/nightly/releases?limit=50",
         "asset": "^Eden-Linux-(?:.+-)?aarch64-(?:clang|gcc)-standard\\.AppImage$",
-        "filename": "Eden-Standard.AppImage"
+        "filename": "Eden-Standard.AppImage",
+        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; %command%"
       }
     }
   ],
