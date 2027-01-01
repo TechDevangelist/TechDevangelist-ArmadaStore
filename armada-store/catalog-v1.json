@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "applications",
+      "name": {
+        "en": "Applications"
+      },
+      "icon": "layout-grid.svg"
+    }
+  ],
+  "apps": [
+    {
+      "id": "greenlight",
+      "name": "Greenlight",
+      "summary": "Xbox cloud gaming and remote play",
+      "category": "applications",
+      "desktopCategory": "Game",
+      "icon": "https://avatars.githubusercontent.com/u/97691709?v=4",
+      "install": {
+        "type": "appimage",
+        "releases": "https://api.github.com/repos/TechDevangelist/greenlight/releases?per_page=20",
+        "asset": "^Greenlight-[0-9.]+-arm64\\.AppImage$",
+        "filename": "Greenlight-arm64.AppImage"
+      }
+    },
+    {
+      "id": "lunaone",
+      "name": "LunaONE",
+      "summary": "Amazon Luna cloud gaming client",
+      "category": "applications",
+      "desktopCategory": "Game",
+      "icon": "https://avatars.githubusercontent.com/u/97691709?v=4",
+      "install": {
+        "type": "appimage",
+        "releases": "https://api.github.com/repos/TechDevangelist/LunaONE/releases?per_page=20",
+        "asset": "^LunaONE-V.+-Linux-arm64\\.AppImage$",
+        "filename": "LunaONE-arm64.AppImage",
+        "checksum": "^SHA256SUMS\\.txt$"
+      }
+    },
+    {
+      "id": "peanuts-native-arm",
+      "name": "Peanuts Native",
+      "summary": "Native ARM Linux software and tools for ArmadaOS",
+      "category": "applications",
+      "desktopCategory": "Utility",
+      "icon": "https://avatars.githubusercontent.com/u/336594332?v=4",
+      "install": {
+        "type": "appimage",
+        "releases": "https://api.github.com/repos/LanMath1/peanuts-native-arm/releases?per_page=20",
+        "asset": "^peanuts-native-complete\\.AppImage$",
+        "filename": "Peanuts-Native.AppImage",
+        "checksum": "^SHA256SUMS$"
+      }
+    }
+  ]
+}
