@@ -1,0 +1,28 @@
+{
+  "qt-config.ini": {
+    "[Controls]": {
+      "controller_navigation": "true"
+    },
+    "[Core]": {
+      "use_multi_core": "true"
+    },
+    "[Renderer]": {
+      "backend": "1",
+      "gpu_accuracy": "0",
+      "use_asynchronous_gpu_emulation": "true",
+      "use_asynchronous_shaders": "true",
+      "use_disk_shader_cache": "true",
+      "use_reactive_flushing": "true",
+      "use_vulkan_driver_pipeline_cache": "true"
+    },
+    "[System]": {
+      "use_docked_mode": "false"
+    },
+    "[UI]": {
+      "confirmClose": "false",
+      "enable_discord_presence": "false",
+      "firstStart": "false",
+      "fullscreen": "true"
+    }
+  }
+}

@@ -1,6 +1,35 @@
 [
   {
-    "path": "data",
+    "path": "nand",
+    "by": "setting",
+    "holds": "data",
+    "saves": [
+      "user/save/**/*",
+      "system/save/8000000000000010/su/avators/**/*"
+    ]
+  },
+  {
+    "path": "sdmc",
+    "by": "setting",
+    "holds": "data"
+  },
+  {
+    "path": "dump",
+    "by": "setting",
+    "holds": "data"
+  },
+  {
+    "path": "load",
+    "by": "setting",
+    "holds": "data"
+  },
+  {
+    "path": "tas",
+    "by": "setting",
+    "holds": "data"
+  },
+  {
+    "path": "screenshots",
     "by": "setting",
     "holds": "data"
   }

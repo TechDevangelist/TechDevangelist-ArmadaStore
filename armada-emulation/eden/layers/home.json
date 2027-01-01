@@ -1,0 +1,18 @@
+{
+  "qt-config.ini": {
+    "[Data%20Storage]": {
+      "dump_directory": "{emulation}/data/eden/dump",
+      "load_directory": "{emulation}/data/eden/load",
+      "nand_directory": "{emulation}/data/eden/nand",
+      "sdmc_directory": "{emulation}/data/eden/sdmc",
+      "tas_directory": "{emulation}/data/eden/tas"
+    },
+    "[UI]": {
+      "Paths\\gamedirs\\4\\deep_scan": "false",
+      "Paths\\gamedirs\\4\\expanded": "true",
+      "Paths\\gamedirs\\4\\path": "{emulation}/roms/switch",
+      "Paths\\gamedirs\\size": "4",
+      "Screenshots\\screenshot_path": "{emulation}/data/eden/screenshots"
+    }
+  }
+}

@@ -10,8 +10,15 @@ armada-store/
 armada-emulation/
   eden/
     emulator.json
+    settings.json
     layers/
+      base.json
+      home.json
       layout.json
+      controls/
+        steamos-handheld.json
+    stock/
+      .config/eden/qt-config.ini
 .github/
   copilot-instructions.md
 ```
@@ -48,6 +55,30 @@ cp -a armada-emulation/eden ~/.local/share/armada/emulation/eden
 ```
 
 The Eden entry tracks the official Eden nightly Forgejo feed and selects its ARM64/aarch64 Clang PGO AppImage.
+
+It also includes:
+
+- ES-DE discovery and launch rules for Nintendo Switch ROMs
+- Vulkan, shader-cache, async-shader, fullscreen, and handheld-mode defaults
+- ARM64 `steamos-handheld` controller mappings
+- Emulation-folder paths for NAND, SDMC, dumps, load data, TAS files, and screenshots
+- UI settings for internal resolution, docked mode, GPU accuracy, and VSync
+- a minimal stock config used by Armada reset/setup operations
+
+## Eden configuration references
+
+The custom Eden configuration is derived from these upstream references rather than from EmuDeck's x86 launcher installation flow:
+
+- [Armada customizing custom catalogs and emulators](https://github.com/armada-os/armada/blob/main/decky/CUSTOMIZING.md)
+- [Armada emulator config layers](https://github.com/armada-os/armada/blob/main/decky/armada-emulation/emulators/README.md)
+- [Armada Emulation Folder layout](https://github.com/armada-os/armada/blob/main/decky/armada-emulation/EmulationFolder.md)
+- [Armada ES-DE development and integration notes](https://github.com/armada-os/armada/blob/main/decky/armada-emulation/DEVELOPMENT.md#es-de)
+- [EmuDeck Eden setup script](https://github.com/dragoonDorise/EmuDeck/blob/main/functions/EmuScripts/emuDeckEden.sh)
+- [EmuDeck Eden `qt-config.ini`](https://github.com/dragoonDorise/EmuDeck/blob/main/configs/eden/config/qt-config.ini)
+- [EmuDeck Eden controller profile](https://github.com/dragoonDorise/EmuDeck/blob/main/configs/eden/config/input/emudeck.ini)
+- [EmuDeck EmulationStation configs](https://github.com/dragoonDorise/EmuDeck/tree/main/configs/emulationstation)
+
+Armada owns how custom emulator folders, layers, stock config, controller mappings, and ES-DE rules are applied. EmuDeck provides useful Eden defaults and path names; those values are adapted into Armada's JSON layer format here.
 
 ## Store catalog format
 
@@ -178,6 +209,8 @@ The folder name and `emulator.json.id` must match. A basic AppImage emulator def
 ```
 
 Keep emulator definitions complete: include `settings.json`, `layers/layout.json`, stock configuration, and any setup layers when the emulator has paths or settings to manage. A missing `layout.json` is not valid in an emulator folder.
+
+For Eden changes, update the matching value in `layers/base.json`, `layers/home.json`, `layers/controls/steamos-handheld.json`, `settings.json`, or stock config as appropriate. Do not copy the EmuDeck launcher shell script into this repository; Armada installs and launches the declared AppImage itself.
 
 ## Steam artwork
 

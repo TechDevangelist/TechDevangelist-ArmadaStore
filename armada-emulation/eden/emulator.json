@@ -17,16 +17,31 @@
     }
   ],
   "esde": {
-    "emulator": "EDEN"
+    "emulator": "EDEN",
+    "findRules": {
+      "staticpath": ["~/Applications/Eden-PGO-aarch64.AppImage"]
+    },
+    "commands": {
+      "switch": {
+        "Eden (Standalone)": "%EMULATOR_EDEN% %ROM%"
+      }
+    }
   },
+  "backup": [
+    ".config/eden/input/**/*",
+    ".local/share/eden/keys/**/*"
+  ],
   "configType": "ini",
+  "qtDefaults": true,
   "home": {
     "roms": ["switch"]
   },
   "paths": {
     "appimage": {
       "data": ".local/share/eden",
-      "primary": true
+      "primary": true,
+      "config": ".config/eden/qt-config.ini",
+      "controls": ".config/eden/input/**/*"
     }
   }
 }
