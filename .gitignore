@@ -1,0 +1,24 @@
+# OS/editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Logs and local test output
+*.log
+*.tmp
+tmp/
+dist/
+
+# IDE
+.vscode/
+.idea/
