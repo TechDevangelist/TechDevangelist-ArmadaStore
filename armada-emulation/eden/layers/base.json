@@ -20,7 +20,9 @@
       "use_docked_mode": "false"
     },
     "[UI]": {
+      "check_for_updates": "false",
       "confirmClose": "false",
+      "confirmStop": "2",
       "enable_discord_presence": "false",
       "firstStart": "false",
       "fullscreen": "true"

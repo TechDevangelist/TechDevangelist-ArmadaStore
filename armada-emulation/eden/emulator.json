@@ -13,7 +13,7 @@
         "releases": "https://git.eden-emu.dev/api/v1/repos/eden-ci/nightly/releases?limit=50",
         "asset": "^Eden-Linux-(?:.+-)?aarch64-(?:clang|gcc)-pgo\\.AppImage$",
         "filename": "Eden-PGO.AppImage",
-        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; %command%"
+        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; export DISABLE_AUTO_UPDATES=1; %command%"
       }
     },
     {
@@ -25,7 +25,31 @@
         "releases": "https://git.eden-emu.dev/api/v1/repos/eden-ci/nightly/releases?limit=50",
         "asset": "^Eden-Linux-(?:.+-)?aarch64-(?:clang|gcc)-standard\\.AppImage$",
         "filename": "Eden-Standard.AppImage",
-        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; %command%"
+        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; export DISABLE_AUTO_UPDATES=1; %command%"
+      }
+    },
+    {
+      "id": "eden-stable",
+      "name": "Eden Stable (PGO)",
+      "summary": "Nintendo Switch emulator, stable PGO build",
+      "install": {
+        "type": "appimage",
+        "releases": "https://git.eden-emu.dev/api/v1/repos/eden-emu/eden/releases?limit=20",
+        "asset": "^Eden-Linux-v?.+-aarch64-clang-pgo\\.AppImage$",
+        "filename": "Eden-Stable-PGO.AppImage",
+        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; export DISABLE_AUTO_UPDATES=1; %command%"
+      }
+    },
+    {
+      "id": "eden-stable-standard",
+      "name": "Eden Stable (Standard)",
+      "summary": "Nintendo Switch emulator, stable standard build",
+      "install": {
+        "type": "appimage",
+        "releases": "https://git.eden-emu.dev/api/v1/repos/eden-emu/eden/releases?limit=20",
+        "asset": "^Eden-Linux-v?.+-aarch64-(?:clang|gcc)-standard\\.AppImage$",
+        "filename": "Eden-Stable-Standard.AppImage",
+        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; export DISABLE_AUTO_UPDATES=1; %command%"
       }
     }
   ],
@@ -36,7 +60,7 @@
     },
     "commands": {
       "switch": {
-        "Eden (Standalone)": "%EMULATOR_EDEN% %ROM%"
+        "Eden (Standalone)": "%EMULATOR_EDEN% -f -g %ROM%"
       }
     }
   },

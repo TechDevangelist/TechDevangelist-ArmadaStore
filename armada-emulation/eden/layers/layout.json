@@ -1,5 +1,10 @@
 [
   {
+    "path": "saves",
+    "by": "setting",
+    "holds": "saves"
+  },
+  {
     "path": "nand",
     "by": "setting",
     "holds": "data",

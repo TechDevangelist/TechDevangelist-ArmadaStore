@@ -54,15 +54,19 @@ mkdir -p ~/.local/share/armada/emulation
 cp -a armada-emulation/eden ~/.local/share/armada/emulation/eden
 ```
 
-The Eden entry tracks the official Eden nightly Forgejo feed and offers separate ARM64/aarch64 PGO and Standard builds. PGO is recommended.
+The Eden entry tracks Eden's stable and nightly Forgejo feeds and offers separate ARM64/aarch64 PGO and Standard builds. The nightly PGO build is recommended.
 
 It also includes:
 
 - ES-DE discovery and launch rules for Nintendo Switch ROMs
+- direct fullscreen game launch through ES-DE with `-f -g`
+- disabled AppImage self-updates so Armada-managed versions remain stable
 - Vulkan, shader-cache, async-shader, fullscreen, and handheld-mode defaults
 - ARM64 `steamos-handheld` controller mappings
 - Emulation-folder paths for NAND, SDMC, dumps, load data, TAS files, and screenshots
 - UI settings for internal resolution, docked mode, GPU accuracy, and VSync
+- unattended startup/exit defaults for handheld launching
+- dedicated Switch save data and update/DLC content paths under Armada's Emulation folder
 - a minimal stock config used by Armada reset/setup operations
 
 The release patterns accept either Clang or GCC assets and tolerate optional commit/build prefixes. ES-DE uses the Armada-documented `~/Applications/Eden*.AppImage` wildcard so future Eden filenames and either selectable build work without updating the rule. Armada still requires a concrete local `filename`; this is only the canonical installed filename and is independent of the upstream release asset name.
