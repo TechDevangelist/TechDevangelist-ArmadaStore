@@ -13,8 +13,7 @@
       "use_asynchronous_shaders": "true",
       "use_disk_shader_cache": "true",
       "use_reactive_flushing": "true",
-      "use_vulkan_driver_pipeline_cache": "true",
-      "vulkan_device": "0"
+      "use_vulkan_driver_pipeline_cache": "true"
     },
     "[System]": {
       "use_docked_mode": "false"

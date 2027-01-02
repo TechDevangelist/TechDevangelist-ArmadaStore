@@ -13,7 +13,7 @@
         "releases": "https://git.eden-emu.dev/api/v1/repos/eden-ci/nightly/releases?limit=50",
         "asset": "^Eden-Linux-(?:.+-)?aarch64-(?:clang|gcc)-pgo\\.AppImage$",
         "filename": "Eden-PGO.AppImage",
-        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; export DISABLE_AUTO_UPDATES=1; %command%"
+        "launchOptions": "case \"${VK_LOADER_DRIVERS_DISABLE:-}\" in *lvp*) ;; *) if [ -n \"${VK_LOADER_DRIVERS_DISABLE:-}\" ]; then export VK_LOADER_DRIVERS_DISABLE=\"${VK_LOADER_DRIVERS_DISABLE}:*lvp*\"; else export VK_LOADER_DRIVERS_DISABLE='*lvp*'; fi ;; esac; export DISABLE_AUTO_UPDATES=1; %command%"
       }
     },
     {
@@ -25,7 +25,7 @@
         "releases": "https://git.eden-emu.dev/api/v1/repos/eden-ci/nightly/releases?limit=50",
         "asset": "^Eden-Linux-(?:.+-)?aarch64-(?:clang|gcc)-standard\\.AppImage$",
         "filename": "Eden-Standard.AppImage",
-        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; export DISABLE_AUTO_UPDATES=1; %command%"
+        "launchOptions": "case \"${VK_LOADER_DRIVERS_DISABLE:-}\" in *lvp*) ;; *) if [ -n \"${VK_LOADER_DRIVERS_DISABLE:-}\" ]; then export VK_LOADER_DRIVERS_DISABLE=\"${VK_LOADER_DRIVERS_DISABLE}:*lvp*\"; else export VK_LOADER_DRIVERS_DISABLE='*lvp*'; fi ;; esac; export DISABLE_AUTO_UPDATES=1; %command%"
       }
     },
     {
@@ -37,7 +37,7 @@
         "releases": "https://git.eden-emu.dev/api/v1/repos/eden-emu/eden/releases?limit=20",
         "asset": "^Eden-Linux-v?.+-aarch64-clang-pgo\\.AppImage$",
         "filename": "Eden-Stable-PGO.AppImage",
-        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; export DISABLE_AUTO_UPDATES=1; %command%"
+        "launchOptions": "case \"${VK_LOADER_DRIVERS_DISABLE:-}\" in *lvp*) ;; *) if [ -n \"${VK_LOADER_DRIVERS_DISABLE:-}\" ]; then export VK_LOADER_DRIVERS_DISABLE=\"${VK_LOADER_DRIVERS_DISABLE}:*lvp*\"; else export VK_LOADER_DRIVERS_DISABLE='*lvp*'; fi ;; esac; export DISABLE_AUTO_UPDATES=1; %command%"
       }
     },
     {
@@ -49,7 +49,7 @@
         "releases": "https://git.eden-emu.dev/api/v1/repos/eden-emu/eden/releases?limit=20",
         "asset": "^Eden-Linux-v?.+-aarch64-(?:clang|gcc)-standard\\.AppImage$",
         "filename": "Eden-Stable-Standard.AppImage",
-        "launchOptions": "if [ -z \"${VK_DRIVER_FILES:-}\" ] && [ -z \"${VK_ICD_FILENAMES:-}\" ] && [ -z \"${VK_LOADER_DRIVERS_SELECT:-}\" ]; then export VK_LOADER_DRIVERS_SELECT='*freedreno*'; fi; export DISABLE_AUTO_UPDATES=1; %command%"
+        "launchOptions": "case \"${VK_LOADER_DRIVERS_DISABLE:-}\" in *lvp*) ;; *) if [ -n \"${VK_LOADER_DRIVERS_DISABLE:-}\" ]; then export VK_LOADER_DRIVERS_DISABLE=\"${VK_LOADER_DRIVERS_DISABLE}:*lvp*\"; else export VK_LOADER_DRIVERS_DISABLE='*lvp*'; fi ;; esac; export DISABLE_AUTO_UPDATES=1; %command%"
       }
     }
   ],

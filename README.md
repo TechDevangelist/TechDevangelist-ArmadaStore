@@ -71,7 +71,7 @@ It also includes:
 
 The release patterns accept either Clang or GCC assets and tolerate optional commit/build prefixes. ES-DE uses the Armada-documented `~/Applications/Eden*.AppImage` wildcard so future Eden filenames and either selectable build work without updating the rule. Armada still requires a concrete local `filename`; this is only the canonical installed filename and is independent of the upstream release asset name.
 
-Eden uses a numeric Vulkan device index. To prevent llvmpipe from becoming device `0`, both builds filter normal launches to the `freedreno` driver and retain Eden's selected device index `0`, which is then the Adreno/Turnip device. The filter is not applied when `VK_DRIVER_FILES`, `VK_ICD_FILENAMES`, or `VK_LOADER_DRIVERS_SELECT` is already set, so an Armada custom Turnip selection remains authoritative. The EmuDeck and Eden override references do not provide a safer global device-index override; their performance and game-specific settings remain unchanged here.
+Eden's Vulkan setup blacklists llvmpipe with `VK_LOADER_DRIVERS_DISABLE=*lvp*` on every build. It does not pin `vulkan_device`, select an ICD, or replace an existing Vulkan driver selection. Existing `VK_LOADER_DRIVERS_DISABLE` patterns are preserved and `*lvp*` is appended only if not already present. This keeps Turnip/Adreno available while allowing Eden or the loader to choose among the remaining physical devices.
 
 ## Eden configuration references
 
