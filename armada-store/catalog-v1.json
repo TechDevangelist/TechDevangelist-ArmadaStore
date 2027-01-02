@@ -17,6 +17,12 @@
       "category": "applications",
       "desktopCategory": "Game",
       "icon": "https://avatars.githubusercontent.com/u/97691709?v=4",
+      "art": {
+        "capsule": "https://raw.githubusercontent.com/unknownskl/greenlight/main-v2/packages/desktop-v3/flatpak/io.github.unknownskl.greenlight.png",
+        "hero": "https://raw.githubusercontent.com/unknownskl/greenlight/main-v2/images/stream.png",
+        "wide": "https://raw.githubusercontent.com/unknownskl/greenlight/main-v2/images/main.png",
+        "icon": "https://raw.githubusercontent.com/unknownskl/greenlight/main-v2/packages/desktop-v3/flatpak/io.github.unknownskl.greenlight.png"
+      },
       "install": {
         "type": "appimage",
         "releases": "https://api.github.com/repos/TechDevangelist/greenlight/releases?per_page=20",
@@ -31,6 +37,13 @@
       "category": "applications",
       "desktopCategory": "Game",
       "icon": "https://avatars.githubusercontent.com/u/97691709?v=4",
+      "art": {
+        "capsule": "https://raw.githubusercontent.com/kazar-root/LunaONE/main/app/resources/LunaONE.png",
+        "hero": "https://raw.githubusercontent.com/kazar-root/LunaONE/main/docs/images/social-preview.png",
+        "wide": "https://raw.githubusercontent.com/kazar-root/LunaONE/main/docs/images/social-preview.png",
+        "logo": "https://raw.githubusercontent.com/kazar-root/LunaONE/main/app/resources/LunaONEMark.png",
+        "icon": "https://raw.githubusercontent.com/kazar-root/LunaONE/main/app/resources/LunaONEIcon.png"
+      },
       "install": {
         "type": "appimage",
         "releases": "https://api.github.com/repos/TechDevangelist/LunaONE/releases?per_page=20",
@@ -46,6 +59,9 @@
       "category": "applications",
       "desktopCategory": "Utility",
       "icon": "https://avatars.githubusercontent.com/u/336594332?v=4",
+      "art": {
+        "icon": "https://avatars.githubusercontent.com/u/336594332?v=4"
+      },
       "install": {
         "type": "appimage",
         "releases": "https://api.github.com/repos/LanMath1/peanuts-native-arm/releases?per_page=20",

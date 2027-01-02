@@ -241,6 +241,13 @@ Reference collections:
 - [Eden assets](https://www.steamgriddb.com/game/5277942)
 - [Greenlight assets](https://www.steamgriddb.com/game/5437900)
 
+The catalog and Eden emulator now also use verified direct HTTPS artwork:
+
+- Greenlight: repository screenshots and 512px application/icon assets
+- LunaONE: repository logo, wordmark, social preview, and application icon assets
+- Eden: repository profile and 256px application icon assets
+- Peanuts Native: its GitHub repository avatar as the application/icon art
+
 ## Validation
 
 Validate JSON syntax:
