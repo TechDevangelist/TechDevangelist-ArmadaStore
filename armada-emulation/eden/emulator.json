@@ -11,22 +11,74 @@
       "install": {
         "type": "appimage",
         "releases": "https://git.eden-emu.dev/api/v1/repos/eden-ci/nightly/releases?limit=50",
-        "asset": "^Eden-Linux-.+-aarch64-clang-pgo\\.AppImage$",
-        "filename": "Eden-PGO-aarch64.AppImage"
+        "asset": "^Eden-Linux-(?:.+-)?aarch64-(?:clang|gcc)-pgo\\.AppImage$",
+        "filename": "Eden-PGO.AppImage",
+        "launchOptions": "case \"${VK_LOADER_DRIVERS_DISABLE:-}\" in *lvp*) ;; *) if [ -n \"${VK_LOADER_DRIVERS_DISABLE:-}\" ]; then export VK_LOADER_DRIVERS_DISABLE=\"${VK_LOADER_DRIVERS_DISABLE}:*lvp*\"; else export VK_LOADER_DRIVERS_DISABLE='*lvp*'; fi ;; esac; export DISABLE_AUTO_UPDATES=1; %command%"
+      }
+    },
+    {
+      "id": "eden-standard",
+      "name": "Eden (Standard)",
+      "summary": "Nintendo Switch emulator, standard nightly build",
+      "install": {
+        "type": "appimage",
+        "releases": "https://git.eden-emu.dev/api/v1/repos/eden-ci/nightly/releases?limit=50",
+        "asset": "^Eden-Linux-(?:.+-)?aarch64-(?:clang|gcc)-standard\\.AppImage$",
+        "filename": "Eden-Standard.AppImage",
+        "launchOptions": "case \"${VK_LOADER_DRIVERS_DISABLE:-}\" in *lvp*) ;; *) if [ -n \"${VK_LOADER_DRIVERS_DISABLE:-}\" ]; then export VK_LOADER_DRIVERS_DISABLE=\"${VK_LOADER_DRIVERS_DISABLE}:*lvp*\"; else export VK_LOADER_DRIVERS_DISABLE='*lvp*'; fi ;; esac; export DISABLE_AUTO_UPDATES=1; %command%"
+      }
+    },
+    {
+      "id": "eden-stable",
+      "name": "Eden Stable (PGO)",
+      "summary": "Nintendo Switch emulator, stable PGO build",
+      "install": {
+        "type": "appimage",
+        "releases": "https://git.eden-emu.dev/api/v1/repos/eden-emu/eden/releases?limit=20",
+        "asset": "^Eden-Linux-v?.+-aarch64-clang-pgo\\.AppImage$",
+        "filename": "Eden-Stable-PGO.AppImage",
+        "launchOptions": "case \"${VK_LOADER_DRIVERS_DISABLE:-}\" in *lvp*) ;; *) if [ -n \"${VK_LOADER_DRIVERS_DISABLE:-}\" ]; then export VK_LOADER_DRIVERS_DISABLE=\"${VK_LOADER_DRIVERS_DISABLE}:*lvp*\"; else export VK_LOADER_DRIVERS_DISABLE='*lvp*'; fi ;; esac; export DISABLE_AUTO_UPDATES=1; %command%"
+      }
+    },
+    {
+      "id": "eden-stable-standard",
+      "name": "Eden Stable (Standard)",
+      "summary": "Nintendo Switch emulator, stable standard build",
+      "install": {
+        "type": "appimage",
+        "releases": "https://git.eden-emu.dev/api/v1/repos/eden-emu/eden/releases?limit=20",
+        "asset": "^Eden-Linux-v?.+-aarch64-(?:clang|gcc)-standard\\.AppImage$",
+        "filename": "Eden-Stable-Standard.AppImage",
+        "launchOptions": "case \"${VK_LOADER_DRIVERS_DISABLE:-}\" in *lvp*) ;; *) if [ -n \"${VK_LOADER_DRIVERS_DISABLE:-}\" ]; then export VK_LOADER_DRIVERS_DISABLE=\"${VK_LOADER_DRIVERS_DISABLE}:*lvp*\"; else export VK_LOADER_DRIVERS_DISABLE='*lvp*'; fi ;; esac; export DISABLE_AUTO_UPDATES=1; %command%"
       }
     }
   ],
   "esde": {
-    "emulator": "EDEN"
+    "emulator": "EDEN",
+    "findRules": {
+      "staticpath": ["~/Applications/Eden*.AppImage"]
+    },
+    "commands": {
+      "switch": {
+        "Eden (Standalone)": "%EMULATOR_EDEN% -f -g %ROM%"
+      }
+    }
   },
+  "backup": [
+    ".config/eden/input/**/*",
+    ".local/share/eden/keys/**/*"
+  ],
   "configType": "ini",
+  "qtDefaults": true,
   "home": {
     "roms": ["switch"]
   },
   "paths": {
     "appimage": {
       "data": ".local/share/eden",
-      "primary": true
+      "primary": true,
+      "config": ".config/eden/qt-config.ini",
+      "controls": ".config/eden/input/**/*"
     }
   }
 }

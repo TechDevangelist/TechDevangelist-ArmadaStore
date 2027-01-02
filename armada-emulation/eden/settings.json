@@ -1,0 +1,54 @@
+[
+  {
+    "label": "Internal Resolution",
+    "category": "Graphics",
+    "file": "qt-config.ini",
+    "section": "[Renderer]",
+    "property": "resolution_setup",
+    "options": [
+      { "label": "0.5x", "value": "0" },
+      { "label": "0.75x", "value": "1" },
+      { "label": "1x", "value": "2" },
+      { "label": "1.5x", "value": "3" },
+      { "label": "2x", "value": "4" },
+      { "label": "3x", "value": "5" },
+      { "label": "4x", "value": "6" },
+      { "label": "5x", "value": "7" },
+      { "label": "6x", "value": "8" }
+    ]
+  },
+  {
+    "label": "Docked Mode",
+    "category": "System",
+    "file": "qt-config.ini",
+    "section": "[System]",
+    "property": "use_docked_mode",
+    "options": [
+      { "label": "Off", "value": "false" },
+      { "label": "On", "value": "true" }
+    ]
+  },
+  {
+    "label": "GPU Accuracy",
+    "category": "Graphics",
+    "file": "qt-config.ini",
+    "section": "[Renderer]",
+    "property": "gpu_accuracy",
+    "options": [
+      { "label": "Normal", "value": "0" },
+      { "label": "High", "value": "1" },
+      { "label": "Extreme", "value": "2" }
+    ]
+  },
+  {
+    "category": "Graphics",
+    "common": "vsync",
+    "file": "qt-config.ini",
+    "section": "[Renderer]",
+    "property": "use_vsync",
+    "options": [
+      { "value": "0", "common": "off" },
+      { "value": "2", "common": "on" }
+    ]
+  }
+]

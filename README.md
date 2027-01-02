@@ -10,8 +10,15 @@ armada-store/
 armada-emulation/
   eden/
     emulator.json
+    settings.json
     layers/
+      base.json
+      home.json
       layout.json
+      controls/
+        steamos-handheld.json
+    stock/
+      .config/eden/qt-config.ini
 .github/
   copilot-instructions.md
 ```
@@ -47,7 +54,39 @@ mkdir -p ~/.local/share/armada/emulation
 cp -a armada-emulation/eden ~/.local/share/armada/emulation/eden
 ```
 
-The Eden entry tracks the official Eden nightly Forgejo feed and selects its ARM64/aarch64 Clang PGO AppImage.
+The Eden entry tracks Eden's stable and nightly Forgejo feeds and offers separate ARM64/aarch64 PGO and Standard builds. The nightly PGO build is recommended.
+
+It also includes:
+
+- ES-DE discovery and launch rules for Nintendo Switch ROMs
+- direct fullscreen game launch through ES-DE with `-f -g`
+- disabled AppImage self-updates so Armada-managed versions remain stable
+- Vulkan, shader-cache, async-shader, fullscreen, and handheld-mode defaults
+- ARM64 `steamos-handheld` controller mappings
+- Emulation-folder paths for NAND, SDMC, dumps, load data, TAS files, and screenshots
+- UI settings for internal resolution, docked mode, GPU accuracy, and VSync
+- unattended startup/exit defaults for handheld launching
+- dedicated Switch save data and update/DLC content paths under Armada's Emulation folder
+- a minimal stock config used by Armada reset/setup operations
+
+The release patterns accept either Clang or GCC assets and tolerate optional commit/build prefixes. ES-DE uses the Armada-documented `~/Applications/Eden*.AppImage` wildcard so future Eden filenames and either selectable build work without updating the rule. Armada still requires a concrete local `filename`; this is only the canonical installed filename and is independent of the upstream release asset name.
+
+Eden's Vulkan setup blacklists llvmpipe with `VK_LOADER_DRIVERS_DISABLE=*lvp*` on every build. It does not pin `vulkan_device`, select an ICD, or replace an existing Vulkan driver selection. Existing `VK_LOADER_DRIVERS_DISABLE` patterns are preserved and `*lvp*` is appended only if not already present. This keeps Turnip/Adreno available while allowing Eden or the loader to choose among the remaining physical devices.
+
+## Eden configuration references
+
+The custom Eden configuration is derived from these upstream references rather than from EmuDeck's x86 launcher installation flow. ArmadaOS currently has no shipped Eden definition to replace, so this folder uses Armada's documented paths and extension mechanism while adding Eden-specific defaults:
+
+- [Armada customizing custom catalogs and emulators](https://github.com/armada-os/armada/blob/main/decky/CUSTOMIZING.md)
+- [Armada emulator config layers](https://github.com/armada-os/armada/blob/main/decky/armada-emulation/emulators/README.md)
+- [Armada Emulation Folder layout](https://github.com/armada-os/armada/blob/main/decky/armada-emulation/EmulationFolder.md)
+- [Armada ES-DE development and integration notes](https://github.com/armada-os/armada/blob/main/decky/armada-emulation/DEVELOPMENT.md#es-de)
+- [EmuDeck Eden setup script](https://github.com/dragoonDorise/EmuDeck/blob/main/functions/EmuScripts/emuDeckEden.sh)
+- [EmuDeck Eden `qt-config.ini`](https://github.com/dragoonDorise/EmuDeck/blob/main/configs/eden/config/qt-config.ini)
+- [EmuDeck Eden controller profile](https://github.com/dragoonDorise/EmuDeck/blob/main/configs/eden/config/input/emudeck.ini)
+- [EmuDeck EmulationStation configs](https://github.com/dragoonDorise/EmuDeck/tree/main/configs/emulationstation)
+
+Armada owns how custom emulator folders, layers, stock config, controller mappings, and ES-DE rules are applied. EmuDeck provides useful Eden defaults and path names; those values are adapted into Armada's JSON layer format here.
 
 ## Store catalog format
 
@@ -178,6 +217,8 @@ The folder name and `emulator.json.id` must match. A basic AppImage emulator def
 ```
 
 Keep emulator definitions complete: include `settings.json`, `layers/layout.json`, stock configuration, and any setup layers when the emulator has paths or settings to manage. A missing `layout.json` is not valid in an emulator folder.
+
+For Eden changes, update the matching value in `layers/base.json`, `layers/home.json`, `layers/controls/steamos-handheld.json`, `settings.json`, or stock config as appropriate. Do not copy the EmuDeck launcher shell script into this repository; Armada installs and launches the declared AppImage itself.
 
 ## Steam artwork
 
